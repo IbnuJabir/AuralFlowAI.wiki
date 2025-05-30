@@ -1,0 +1,13 @@
+## Use Case Descriptions
+The following use cases correspond to functional requirements (FR1–FR8). See [use-case-diagram.png](link-to-file) for the diagram (Issue #4).
+
+| Use Case | Actor | Description | Precondition | Postcondition | Main Flow |
+|----------|-------|-------------|--------------|---------------|-----------|
+| UC1: Upload Video | Content Creator | Uploads video via local file (MP4, AVI, MOV, max 5GB) or URL (YouTube, Vimeo, Google Drive). | User authenticated. | Video stored, workflow triggered. | 1. User logs in.<br>2. Selects upload method.<br>3. System validates format/URL.<br>4. User uploads video.<br>5. System stores, triggers workflow. |
+| UC2: Select Language | Content Creator, Localization Team | Selects languages or auto-detection, and speaker count. | Video uploaded. | Settings saved, workflow triggered. | 1. User navigates to settings.<br>2. Selects languages or auto-detection.<br>3. Sets speaker count.<br>4. System saves settings.<br>5. Triggers workflow. |
+| UC3: Process Audio | None (Automated) | Extracts audio, separates vocals using FFmpeg, Demucs. | Video uploaded, settings saved. | Audio tracks stored. | 1. System extracts audio.<br>2. Separates vocals.<br>3. Stores tracks.<br>4. Proceeds to transcription. |
+| UC4: Transcribe Audio | None (Automated) | Transcribes vocals to SRT using Whisper. | Audio extracted. | SRT stored, editable. | 1. System transcribes vocals.<br>2. Generates SRT.<br>3. Stores SRT.<br>4. Proceeds to translation. |
+| UC5: Translate Text | None (Automated) | Translates text to target language, generates SRT using NLLB-200/MarianMT. | SRT available. | Translated SRT stored, editable. | 1. System translates text.<br>2. Generates SRT.<br>3. Stores SRT.<br>4. Proceeds to synthesis. |
+| UC6: Synthesize Audio | None (Automated) | Converts text to speech using XTTSv2/Bark, with voice cloning. | Translated SRT available. | Audio stored. | 1. System selects XTTSv2/Bark.<br>2. Applies voice cloning.<br>3. Converts text to speech.<br>4. Stores audio.<br>5. Proceeds to synchronization. |
+| UC7: Sync Audio-Video | None (Automated) | Synchronizes audio with video using FFmpeg, optional Wav2Lip. | Audio available. | Dubbed video stored. | 1. System aligns audio.<br>2. Applies Wav2Lip if enabled.<br>3. Generates video.<br>4. Stores video.<br>5. Proceeds to output. |
+| UC8: Download Output | Content Creator, Localization Team | Provides dubbed video, audio, SRT files, or video with subtitles; supports editing. | Dubbing complete. | Files downloaded, regenerated if edited. | 1. System presents outputs.<br>2. User downloads files.<br>3. User edits SRT (optional).<br>4. System regenerates if edited.<br>5. Provides updated outputs. |
