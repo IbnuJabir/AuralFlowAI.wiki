@@ -1,0 +1,2 @@
+# Video Dubbing Software Wiki
+Welcome to the Video Dubbing Software.. This Wiki contains the complete requirements specification, including stakeholder analysis, functional and non-functional requirements, use case modeling, prioritization, and traceability. Use the sidebar to navigate sections. Issues and Project Board track the requirements engineering process.
