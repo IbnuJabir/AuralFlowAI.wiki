@@ -3,7 +3,7 @@ The following use cases correspond to functional requirements (FR1–FR8). See [
 
 | Use Case | Actor | Description | Precondition | Postcondition | Main Flow |
 |----------|-------|-------------|--------------|---------------|-----------|
-| UC1: Upload Video | Content Creator | Uploads video via local file (MP4, AVI, MOV, max 5GB) or URL (YouTube, Vimeo, Google Drive). | User authenticated. | Video stored, workflow triggered. | 1. User logs in.<br>2. Selects upload method.<br>3. System validates format/URL.<br>4. User uploads video.<br>5. System stores, triggers workflow. |
+| UC1: Upload Video | Content Creator | Uploads video via local file (MP4, AVI, MOV) or URL (YouTube, Vimeo, Google Drive). | User authenticated. | Video stored, workflow triggered. | 1. User logs in.<br>2. Selects upload method.<br>3. System validates format/URL.<br>4. User uploads video.<br>5. System stores, triggers workflow. |
 | UC2: Select Language | Content Creator, Localization Team | Selects languages or auto-detection, and speaker count. | Video uploaded. | Settings saved, workflow triggered. | 1. User navigates to settings.<br>2. Selects languages or auto-detection.<br>3. Sets speaker count.<br>4. System saves settings.<br>5. Triggers workflow. |
 | UC3: Process Audio | None (Automated) | Extracts audio, separates vocals using FFmpeg, Demucs. | Video uploaded, settings saved. | Audio tracks stored. | 1. System extracts audio.<br>2. Separates vocals.<br>3. Stores tracks.<br>4. Proceeds to transcription. |
 | UC4: Transcribe Audio | None (Automated) | Transcribes vocals to SRT using Whisper. | Audio extracted. | SRT stored, editable. | 1. System transcribes vocals.<br>2. Generates SRT.<br>3. Stores SRT.<br>4. Proceeds to translation. |
